@@ -12,22 +12,27 @@
 </head>
 <body>
   <div class="box">
-    <video id="player" controls playsinline preload="metadata"></video>
-  </div>
-  <script>
-    const VIDEOS = {
-      "0": "qr_0.mp4",
-      "1": "qr_1.mp4",
-      "2": "qr_2.mp4",
-      "3": "qr_3.mp4",
-      "4": "qr_4.mp4",
-      "5": "qr_5.mp4",
-      "6": "qr_6.mp4",
-      "7": "qr_7.mp4"
-    };
-    const id = new URLSearchParams(location.search).get("id") || "0";
-    const player = document.getElementById("player");
-    player.src = VIDEOS[id] || VIDEOS["0"];
-  </script>
+  <video id="player" controls playsinline preload="metadata"></video>
+  <p id="info" style="font-size:14px; color:#aaa; margin-top:10px;"></p>
+</div>
+<script>
+  const VIDEOS = {
+    "0": "qr_0.mp4",
+    "1": "qr_1.mp4",
+    "2": "qr_2.mp4",
+    "3": "qr_3.mp4",
+    "4": "qr_4.mp4",
+    "5": "qr_5.mp4",
+    "6": "qr_6.mp4",
+    "7": "qr_7.mp4"
+  };
+  const id = new URLSearchParams(location.search).get("id") || "0";
+  const file = VIDEOS[id] || VIDEOS["0"];
+  const player = document.getElementById("player");
+  player.src = file;
+  player.load();
+  document.getElementById("info").textContent = "ID: " + id + " | Файл: " + file;
+</script>
+
 </body>
 </html>
