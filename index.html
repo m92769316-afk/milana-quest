@@ -14,7 +14,7 @@
 <body>
   <div class="box">
     <video id="player" controls playsinline preload="metadata"></video>
-    <div id="info" class="info"></div>
+    
   </div>
   <script>
     const VIDEOS = {
@@ -33,7 +33,7 @@
     const player = document.getElementById("player");
     player.src = file;
     player.load();
-    document.getElementById("info").textContent = "ID: " + id + " | Файл: " + file;
+     
   </script>
 </body>
 </html>
